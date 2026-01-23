@@ -24,7 +24,10 @@ export default function App() {
 
   const closeModal = () => setIsModalOpen(false);
 
-  const handleSearch = (value: string) => setMovie(value);
+  const handleSearch = (value: string) => {
+    setMovie(value);
+    setPage(1);
+  };
 
   const { data, isError, isLoading, isSuccess } = useQuery({
     queryKey: ["movies", movie, page],
