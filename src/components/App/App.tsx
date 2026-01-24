@@ -14,15 +14,15 @@ import ReactPaginate from "react-paginate";
 export default function App() {
   const [movie, setMovie] = useState("");
   const [page, setPage] = useState(1);
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
 
   const handleMovieClick = (movie: Movie) => {
     setSelectedMovie(movie);
-    setIsModalOpen(true);
   };
 
-  const closeModal = () => setIsModalOpen(false);
+  const closeModal = () => {
+    setSelectedMovie(null);
+  };
 
   const handleSearch = (value: string) => {
     setMovie(value);
@@ -64,7 +64,7 @@ export default function App() {
       {isError && <ErrorMessage />}
       <Toaster />
       {data && <MovieGrid movies={data.results} onSelect={handleMovieClick} />}
-      {isModalOpen && selectedMovie && (
+      {selectedMovie && (
         <MovieModal movie={selectedMovie} onClose={closeModal}></MovieModal>
       )}
     </div>
